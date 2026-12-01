@@ -77,7 +77,7 @@ def coulomb_force(dt, particles, k = 100000):
 
 def wall_force(dt, particles, n, a, k = 5):
     for p in particles:
-        d = dot(n (p.position - a))
+        d = dot(n, (p.position - a))
         f = -k * d * n
         p.apply_force(dt,f)
 
