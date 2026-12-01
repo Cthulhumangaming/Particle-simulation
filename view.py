@@ -39,6 +39,11 @@ def create_oval(canvas, particle, color_of):
     move_oval_to(o, particle.bounding_box()[0], particle.bounding_box()[1])
     return o
 
+def create_wall(canvas, wall):
+    p1 = to_canvas_coords(canvas, wall[0])
+    p2 = to_canvas_coords(canvas, wall[0] - wall[1])
+    canvas.create_line(p1.x, p1.y, p2.x, p2.y, arrow=LAST)
+
 # Task (12/12): Define a function simulation_loop(f, timestep, particles)
 def simulation_loop(f, timestep, particles, color_of):
     if not color_of:
