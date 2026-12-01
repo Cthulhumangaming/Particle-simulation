@@ -16,8 +16,8 @@ for i in range(n):
     particles.append(p)
     walls.append((Vec(-10, 0), Vec(-1, 0)))
     walls.append((Vec(10, 0), Vec(1, 0)))
-    walls.append((Vec(0, 10), Vec(0, 1)))
-    walls.append((Vec(0, -10), Vec(0, -1)))
+    walls.append((Vec(0, 8), Vec(0, 1)))
+    walls.append((Vec(0, -8), Vec(0, -1)))
     for wall in walls:
         create_wall(canvas, wall)
 
