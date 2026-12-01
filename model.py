@@ -75,11 +75,12 @@ def coulomb_force(dt, particles, k = 100000):
                 f_e += radius_force(p1, p2, p1.charge, p2.charge, k) 
         p1.apply_force(dt, -1*f_e)
 
-def wall_force(dt, particles, n, a, k = 5):
+def wall_force(dt, particles, n, a, k = 100000):
     for p in particles:
         d = dot(n, (p.position - a))
-        f = -k * d * n
-        p.apply_force(dt,f)
+        if d > 0:
+            f = -k * d * n
+            p.apply_force(dt,f)
 
 def radius_force(p1, p2, p1_attribute, p2_attribute, const):
     f = const * (p1_attribute * p2_attribute)/((p2.position - p1.position).norm()**2)
