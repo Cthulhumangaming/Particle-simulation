@@ -23,8 +23,8 @@ for i in range(n):
 
 def forces(dt,particles):
     collision(dt, particles)
-    #coulomb_force(dt, particles)
+    coulomb_force(dt, particles)
     for wall in walls:
-        wall_force(dt, particles, wall[1], wall[0], 100)
+        wall_force(dt, particles, wall[1], wall[0], 20)
 
 simulation_loop(forces, 0.000005, particles, color_from_charge)
