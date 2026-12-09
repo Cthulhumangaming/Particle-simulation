@@ -43,6 +43,8 @@ class Particle:
 #---------------- Forces ----------------#
 #————————————————————————————————————————#
 
+#All physical constants were chosen arbitrarly 
+
 def gravity(dt, particles, G = 1):
     for p1 in particles:
         f_g = Vec(0,0)

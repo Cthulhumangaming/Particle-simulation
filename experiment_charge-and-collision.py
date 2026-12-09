@@ -14,12 +14,13 @@ for i in range(n):
     p = Particle(1,pos,vel,0.5)
     p.charge = random.randint(-10, 10) / 10
     particles.append(p)
+    #Creates a box for the particles
     walls.append((Vec(-10, 0), Vec(-1, 0)))
     walls.append((Vec(10, 0), Vec(1, 0)))
     walls.append((Vec(0, 8), Vec(0, 1)))
     walls.append((Vec(0, -8), Vec(0, -1)))
     for wall in walls:
-        create_wall(canvas, wall)
+        create_wall(canvas, wall) #Creates graphical representations for the walls
 
 def forces(dt,particles):
     collision(dt, particles)
