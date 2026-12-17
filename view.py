@@ -26,7 +26,7 @@ def color_from_charge(p):
 root = Tk()
 canvas = Canvas(root, bg="white", width=800, height=600)
 canvas.pack()
-color_of = lambda: 'blue' #Default colour function that can be overwritten by experiments
+color_of = lambda p: 'blue' #Default colour function that can be overwritten by experiments
 
 def move_oval_to(o, u1, u2):
     u1_cords = to_canvas_coords(canvas, u1)
