@@ -3,6 +3,9 @@ from model import *
 import random
 import math
 
+# Experiment of a box with charged particles colliding and electromagnetically attracting/repelling eachother. 
+# The charge of each particle eventually neutralizes to the mean of all the particles' charge.
+
 n = 5
 particles = []
 walls = []

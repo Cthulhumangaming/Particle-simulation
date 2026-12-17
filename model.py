@@ -84,6 +84,7 @@ def wall_force(dt, particles, n, a, k = 100000):
             f = -k * d * n
             p.apply_force(dt,f)
 
+# A generalized force dependent on attributes of the particles, the distance between them and a constant
 def radius_force(p1, p2, p1_attribute, p2_attribute, const):
     f = const * (p1_attribute * p2_attribute)/((p2.position - p1.position).norm()**2)
     f_vec = f / (p2.position - p1.position).norm() * (p2.position - p1.position) 

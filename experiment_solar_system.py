@@ -1,6 +1,9 @@
 from view import *
 import math
 
+# Experiment of a central very massive object with lesser objects orbiting around it.
+# Because of the short distances and small masses the orbits aren't very stable.
+
 particles = []
 
 sun = Particle(1000, Vec(0,0), Vec(0,0), 0.8)
