@@ -22,11 +22,17 @@ def color_from_charge(p):
     b = int((1-lerp(p.charge, -1, 1)) * 255) #Red channel grows with the charge, blue channel diminishes. Purple is a neutral charge then
 
     return f'#{to_hex(r)}00{to_hex(b)}' #Tkinter uses a hexadecimal format for 24-bit RGB
+
+
  
 root = Tk()
 canvas = Canvas(root, bg="white", width=800, height=600)
 canvas.pack()
 color_of = lambda p: 'blue' #Default colour function that can be overwritten by experiments
+def set_particle_color_function(in_func): #Allows experiments to overwrite the default colour function 
+    global color_of
+    color_of = in_func
+    
 
 def move_oval_to(o, u1, u2):
     u1_cords = to_canvas_coords(canvas, u1)
@@ -47,6 +53,7 @@ def create_wall(canvas, wall):
 
 # Task (12/12): Define a function simulation_loop(f, timestep, particles)
 def simulation_loop(f, timestep, particles):
+    print(color_of)
     ovals = {}
     for p in particles:
         ovals[p] = create_oval(canvas, p, color_of)

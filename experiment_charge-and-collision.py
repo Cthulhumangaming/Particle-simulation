@@ -24,7 +24,7 @@ for i in range(n):
     walls.append((Vec(0, -8), Vec(0, -1)))
     for wall in walls:
         create_wall(canvas, wall) #Creates graphical representations for the walls
-    color_of = color_from_charge #Setting the colour function for the particles
+    set_particle_color_function(color_from_charge) #Setting the colour function for the particles
 
 def forces(dt,particles):
     collision(dt, particles)
