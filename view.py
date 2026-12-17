@@ -26,6 +26,7 @@ def color_from_charge(p):
 root = Tk()
 canvas = Canvas(root, bg="white", width=800, height=600)
 canvas.pack()
+color_of = lambda: 'blue' #Default colour function that can be overwritten by experiments
 
 def move_oval_to(o, u1, u2):
     u1_cords = to_canvas_coords(canvas, u1)
@@ -45,9 +46,7 @@ def create_wall(canvas, wall):
     canvas.create_line(p1.x, p1.y, p2.x, p2.y, arrow=LAST)
 
 # Task (12/12): Define a function simulation_loop(f, timestep, particles)
-def simulation_loop(f, timestep, particles, color_of):
-    if not color_of:
-        color_of = lambda particle : 'blue' #If no colour function is given, use blue as default
+def simulation_loop(f, timestep, particles):
     ovals = {}
     for p in particles:
         ovals[p] = create_oval(canvas, p, color_of)
